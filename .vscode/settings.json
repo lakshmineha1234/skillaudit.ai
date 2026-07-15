@@ -1,0 +1,10 @@
+{
+    "java.configuration.runtimes": [
+        {
+            "name": "JavaSE-25",
+            "path": "C:\\Users\\balch\\Downloads\\oracleJdk-25",
+            "default": true
+        }
+    ],
+    "java.jdt.ls.java.home": "C:\\Users\\balch\\Downloads\\oracleJdk-25"
+}
