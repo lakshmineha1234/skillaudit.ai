@@ -1,5 +1,4 @@
 const API_BASE = "http://localhost:8080/api/accounts";
-document.getElementById("apiBase").textContent = API_BASE;
 
 const accountRows = document.getElementById("accountRows");
 const listStatus = document.getElementById("listStatus");
