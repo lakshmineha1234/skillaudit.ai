@@ -29,11 +29,15 @@ This needs the [Spring Boot API](../java-spring-product-api) running first
 
 2. Serve this folder over HTTP — you can't just double-click `index.html`,
    because the browser needs a real origin (not `file://`) for `fetch()` to
-   work reliably. The simplest option, from this folder:
+   work reliably. The JDK itself ships a built-in static file server
+   (`jwebserver`, since JDK 18) — no extra install needed. From this folder:
 
    ```
-   python -m http.server 5500
+   jwebserver -p 5500 -d .
    ```
+
+   (If `jwebserver` isn't on your PATH, use the full path to it inside your
+   JDK's `bin` folder instead.)
 
 3. Open `http://localhost:5500` in your browser.
 
