@@ -1,7 +1,7 @@
-# Employee CRUD — JDBC + MySQL
+# Bank Account CRUD — JDBC + MySQL
 
-A console CLI that performs Create, Read, Update, and Delete operations on an
-`employee` table in MySQL using plain JDBC. Every query uses a
+A console CLI that performs Create, Read, Update, and Delete operations on a
+`bank_account` table in MySQL using plain JDBC. Every query uses a
 `PreparedStatement` (no string-concatenated SQL), and every `Connection`,
 `Statement`, and `ResultSet` is opened in a try-with-resources block so it's
 always closed, even on error.
@@ -11,10 +11,10 @@ always closed, even on error.
 ```
 src/com/skillaudit/jdbccrud/
   DBConnection.java     - opens a JDBC connection using db.properties
-  Employee.java         - plain data holder for a row
-  EmployeeDAO.java       - all CRUD SQL, via PreparedStatement
-  EmployeeCliApp.java     - console menu (main entry point)
-sql/schema.sql          - creates the database and employee table
+  Account.java          - plain data holder for a row
+  AccountDAO.java        - all CRUD SQL, via PreparedStatement
+  AccountCliApp.java      - console menu (main entry point)
+sql/schema.sql          - creates the database and bank_account table
 lib/                    - MySQL Connector/J driver jar
 db.properties.example   - template for your local DB credentials
 ```
@@ -33,7 +33,8 @@ db.properties.example   - template for your local DB credentials
    mysql -u root -p < sql\schema.sql
    ```
 
-   This creates a `skillaudit_crud` database with one `employee` table.
+   This creates a `skillaudit_bank_jdbc` database with one `bank_account`
+   table.
 
 2. **Configure your credentials.** Copy the example config and fill in your
    real password:
@@ -45,7 +46,7 @@ db.properties.example   - template for your local DB credentials
    Edit `db.properties`:
 
    ```
-   db.url=jdbc:mysql://localhost:3306/skillaudit_crud
+   db.url=jdbc:mysql://localhost:3306/skillaudit_bank_jdbc
    db.user=root
    db.password=your_password_here
    ```
@@ -62,7 +63,7 @@ db.properties.example   - template for your local DB credentials
    jar must stay on the classpath):
 
    ```
-   java -cp "out;lib\mysql-connector-j-9.7.0.jar" com.skillaudit.jdbccrud.EmployeeCliApp
+   java -cp "out;lib\mysql-connector-j-9.7.0.jar" com.skillaudit.jdbccrud.AccountCliApp
    ```
 
 ## Starting MySQL
@@ -79,10 +80,10 @@ Leave that window open while you use the app (or run it in the background).
 ## Menu
 
 ```
-1. Create employee
-2. List all employees
-3. Find employee by ID
-4. Update employee
-5. Delete employee
+1. Create account
+2. List all accounts
+3. Find account by ID
+4. Update account
+5. Delete account
 0. Exit
 ```

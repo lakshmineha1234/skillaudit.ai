@@ -1,0 +1,86 @@
+{
+  "info": {
+    "name": "Bank Account API",
+    "description": "5-endpoint CRUD REST API for bank accounts, built with Spring Boot + Spring Data JPA + MySQL.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" }
+  ],
+  "item": [
+    {
+      "name": "Create Account",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"accountHolderName\": \"Asha Menon\",\n  \"accountType\": \"SAVINGS\",\n  \"balance\": 15000.00\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/accounts",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "accounts"]
+        },
+        "description": "Expected: 201 Created, with the new account (including generated id) in the response body."
+      }
+    },
+    {
+      "name": "Get All Accounts",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/accounts",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "accounts"]
+        },
+        "description": "Expected: 200 OK with a JSON array of all accounts."
+      }
+    },
+    {
+      "name": "Get Account By Id",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/accounts/1",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "accounts", "1"]
+        },
+        "description": "Expected: 200 OK with the account, or 404 Not Found if the id doesn't exist."
+      }
+    },
+    {
+      "name": "Update Account",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"accountHolderName\": \"Asha R. Menon\",\n  \"accountType\": \"SAVINGS\",\n  \"balance\": 17500.00\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/accounts/1",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "accounts", "1"]
+        },
+        "description": "Expected: 200 OK with the updated account, or 404 Not Found if the id doesn't exist."
+      }
+    },
+    {
+      "name": "Delete Account",
+      "request": {
+        "method": "DELETE",
+        "url": {
+          "raw": "{{baseUrl}}/api/accounts/1",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "accounts", "1"]
+        },
+        "description": "Expected: 204 No Content on success, or 404 Not Found if the id doesn't exist."
+      }
+    }
+  ]
+}

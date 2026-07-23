@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Bank Accounts</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Bank Accounts</h1>
+  <p class="subtitle">Plain HTML + vanilla JS talking to the Spring Boot API at <code id="apiBase"></code></p>
+
+  <section class="card">
+    <h2>Open a new account</h2>
+    <form id="createForm">
+      <input type="text" id="accountHolderName" placeholder="Account holder name" required>
+      <select id="accountType" required>
+        <option value="SAVINGS">Savings</option>
+        <option value="CURRENT">Current</option>
+      </select>
+      <input type="number" id="balance" placeholder="Opening balance" step="0.01" min="0" required>
+      <button type="submit">Create</button>
+    </form>
+    <p id="createStatus" class="status"></p>
+  </section>
+
+  <section class="card">
+    <div class="row">
+      <h2>Accounts</h2>
+      <button id="refreshBtn" type="button">Refresh</button>
+    </div>
+    <table id="accountTable">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Account Holder</th>
+          <th>Type</th>
+          <th>Balance</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="accountRows"></tbody>
+    </table>
+    <p id="listStatus" class="status"></p>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
