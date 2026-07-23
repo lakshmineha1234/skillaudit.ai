@@ -35,6 +35,6 @@ public class Account {
 
     @Override
     public String toString() {
-        return String.format("[%d] %-20s %-10s Balance: $%.2f", id, accountHolderName, accountType, balance);
+        return String.format("[%d] %-20s %-10s Balance: ₹%.2f", id, accountHolderName, accountType, balance);
     }
 }

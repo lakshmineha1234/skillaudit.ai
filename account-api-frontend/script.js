@@ -35,7 +35,7 @@ function renderAccounts(accounts) {
       <td>${account.id}</td>
       <td>${escapeHtml(account.accountHolderName)}</td>
       <td>${escapeHtml(account.accountType)}</td>
-      <td>$${Number(account.balance).toFixed(2)}</td>
+      <td>₹${Number(account.balance).toFixed(2)}</td>
       <td><button class="danger" data-id="${account.id}">Delete</button></td>
     `;
     accountRows.appendChild(tr);
