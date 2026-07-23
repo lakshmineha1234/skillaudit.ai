@@ -9,7 +9,7 @@
   <h1>Bank Accounts</h1>
 
   <section class="card">
-    <h2>Open a new account</h2>
+    <h2 id="formHeading">Open a new account</h2>
     <form id="createForm">
       <input type="text" id="accountHolderName" placeholder="Account holder name" required>
       <select id="accountType" required>
@@ -17,7 +17,8 @@
         <option value="CURRENT">Current</option>
       </select>
       <input type="number" id="balance" placeholder="Opening balance" step="0.01" min="0" required>
-      <button type="submit">Create</button>
+      <button type="submit" id="submitBtn">Create</button>
+      <button type="button" id="cancelEditBtn" hidden>Cancel</button>
     </form>
     <p id="createStatus" class="status"></p>
   </section>

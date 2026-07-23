@@ -8,6 +8,9 @@ API](../java-spring-account-api). No framework, no build step — just
 
 - Loads and displays every account from `GET /api/accounts` on page load
 - Lets you open a new account via a form (`POST /api/accounts`)
+- Lets you edit any listed account — clicking "Edit" populates the form and
+  switches it to update mode (`PUT /api/accounts/{id}`); "Cancel" backs out
+  without saving
 - Lets you delete any listed account (`DELETE /api/accounts/{id}`)
 - Shows loading/success/error status messages for every request
 
